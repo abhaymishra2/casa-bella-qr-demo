@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casa Bella | QR Ordering Demo</title>
+  <style>
+    :root {
+      color: #292620;
+      background: #f7f5ef;
+      font-family: Arial, Helvetica, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 16px; }
+    .poster {
+      width: min(840px, 100%);
+      margin: 0 auto;
+      padding: 42px;
+      background: #fff;
+      border: 1px solid #e8e1d5;
+      border-radius: 20px;
+      box-shadow: 0 16px 50px #392d1d12;
+    }
+    .topline {
+      color: #a36a45;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+    header { text-align: center; }
+    h1 {
+      margin: 10px 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 7vw, 56px);
+      font-weight: 600;
+    }
+    .subtitle { margin: 0; color: #777166; font-size: 17px; }
+    .scan-area {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      align-items: center;
+      gap: 34px;
+      max-width: 650px;
+      margin: 34px auto;
+      padding: 22px;
+      border: 1px solid #eee8dd;
+      border-radius: 16px;
+      background: #fcfbf8;
+    }
+    .qr {
+      display: block;
+      width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+      background: #fff;
+    }
+    .scan-copy h2 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+    }
+    .scan-copy p { margin: 0 0 15px; color: #777166; line-height: 1.55; }
+    .table-tag {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #f4e9df;
+      color: #915634;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 28px 0;
+    }
+    .step {
+      min-height: 142px;
+      padding: 16px 14px;
+      border: 1px solid #eee8dd;
+      border-radius: 13px;
+      background: #fff;
+    }
+    .number {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 12px;
+      place-items: center;
+      border-radius: 50%;
+      background: #f4e9df;
+      color: #915634;
+      font-weight: 700;
+    }
+    .step h3 { margin: 0 0 6px; font-size: 14px; }
+    .step p { margin: 0; color: #777166; font-size: 12px; line-height: 1.45; }
+    .note {
+      margin: 20px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid #eee8dd;
+      color: #777166;
+      text-align: center;
+      font-size: 13px;
+    }
+    .actions { margin-top: 20px; text-align: center; }
+    .actions button {
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 9px;
+      background: #a75d3c;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 650px) {
+      body { padding: 12px; }
+      .poster { padding: 26px 18px; }
+      .scan-area { grid-template-columns: 1fr; gap: 16px; padding: 16px; text-align: center; }
+      .qr { width: min(280px, 100%); margin: auto; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step { min-height: 125px; }
+    }
+    @media print {
+      @page { margin: 12mm; }
+      body { padding: 0; background: #fff; }
+      .poster { width: 100%; padding: 16px; border: 0; border-radius: 0; box-shadow: none; }
+      .actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <header>
+      <div class="topline">A simple way to order</div>
+      <h1>Casa Bella</h1>
+      <p class="subtitle">Scan the code. Explore the menu. Enjoy your meal.</p>
+    </header>
+
+    <section class="scan-area" aria-label="Scan this QR code to open the menu">
+      <img class="qr" src="data:image/png;base64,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" alt="QR code that opens the Casa Bella menu for Table 12">
+      <div class="scan-copy">
+        <h2>Start your order</h2>
+        <p>Open your phone camera and point it at this QR code. The full menu will open in your browser—no app download needed.</p>
+        <span class="table-tag">TABLE 12 · FULL MENU</span>
+      </div>
+    </section>
+
+    <section class="steps" aria-label="How ordering works">
+      <article class="step">
+        <span class="number">1</span>
+        <h3>Scan the QR</h3>
+        <p>Scan the code on your table to open the menu.</p>
+      </article>
+      <article class="step">
+        <span class="number">2</span>
+        <h3>Browse all items</h3>
+        <p>Explore the full menu or choose a category.</p>
+      </article>
+      <article class="step">
+        <span class="number">3</span>
+        <h3>Add to your order</h3>
+        <p>Tap + on dishes and adjust quantities in your cart.</p>
+      </article>
+      <article class="step">
+        <span class="number">4</span>
+        <h3>Review & confirm</h3>
+        <p>Check your items and confirm before sending the order.</p>
+      </article>
+    </section>
+
+    <p class="note">You’ll see an order confirmation before anything is sent to the kitchen.</p>
+    <div class="actions"><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+  </main>
+</body>
+</html>
